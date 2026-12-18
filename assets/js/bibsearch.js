@@ -28,7 +28,9 @@ function filterPapers() {
     heading.hidden = list.hidden = !list.querySelector("li:not([hidden])");
   }
   status.textContent = "";
-  clear.hidden = !search && !area.value && !type.value;
+  const hasFilters = Boolean(area.value || type.value);
+  clear.hidden = !search && !hasFilters;
+  clear.textContent = !search ? "Clear filters" : hasFilters ? "Clear all" : "Clear search";
   if (!matches) status.textContent = "No matching publications. Try a different keyword or filter.";
   else if (!clear.hidden) status.textContent = matches === 1 ? "1 publication" : matches + " publications";
   highlightSearchTerm({ search, selector: ".archive .venue, .archive h3, .archive .authors" });

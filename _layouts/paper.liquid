@@ -99,7 +99,7 @@
       {%- endif %}
       {% if entry.html %}
         <a href="{{ entry.html }}">
-          {%- if entry.html contains 'openreview.net' %}OpenReview{% else %}Program{% endif -%}
+          {%- if entry.html contains 'openreview.net' %}OpenReview{% elsif kind == 'workshop' %}Workshop program{% else %}Program{% endif -%}
         </a>
       {% endif %}
       {% if entry.website -%}

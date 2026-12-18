@@ -5,4 +5,4 @@ date: 2026-08-01
 inline: true
 ---
 
-[EDIVA]({{ '/publications/' | relative_url }}#xia2027ediva) uses gaze and motion data to process first-person video more efficiently in AR. It was accepted to **ASPLOS 2027**.
+Our paper on [EDIVA]({{ '/publications/' | relative_url }}#xia2027ediva) was accepted to **ASPLOS 2027**. EDIVA uses gaze and motion data to decide which parts of each AR video frame need to be segmented again.

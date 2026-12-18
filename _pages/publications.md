@@ -2,7 +2,7 @@
 layout: academic
 permalink: /publications/
 title: Publications
-description: Browse Haiyu Wang’s papers and preprints on efficient AI and immersive computing. Filter by research area or publication type.
+description: Papers and preprints by Haiyu Wang on AI systems, computer architecture, and immersive computing. Search by title, author, venue, or year.
 nav: true
 nav_order: 1
 ---
