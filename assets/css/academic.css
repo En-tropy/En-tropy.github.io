@@ -288,8 +288,7 @@ h2 {
   left: 50%;
   width: 100vw;
   transform: translateX(-50%);
-  background:
-    radial-gradient(ellipse 35rem 22rem at 78% 49%, var(--glow), transparent),
+  background: radial-gradient(ellipse 35rem 22rem at 78% 49%, var(--glow), transparent),
     radial-gradient(ellipse 24rem 24rem at 94% 0%, var(--halo), transparent), linear-gradient(115deg, var(--paper) 8%, var(--soft));
 }
 
