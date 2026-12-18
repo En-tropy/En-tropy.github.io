@@ -18,4 +18,4 @@ My research lies at the intersection of **machine learning, computer systems, an
 
 In 2024, I earned my B.S. in Applied Physics from [Peking University](https://english.pku.edu.cn/), where [Prof. Yufei Ma](https://www.ai.pku.edu.cn/en/info/1403/2319.htm) supervised my undergraduate research. Before joining NYU, I was a research intern under [Prof. Zhiru Zhang](https://zhang.ece.cornell.edu/) at Cornell’s Computer Systems Laboratory.
 
-I spent the summer of 2026 at <span class="term">Meta Reality Labs</span> as a Research Scientist Intern, working on speculative decoding with my mentor, <span class="term">Steven Li</span>.
+In summer 2026, I was a Research Scientist Intern at <span class="term">Meta Reality Labs</span>, mentored by <span class="term">Dr. Steven Li</span>. My research focused on efficient inference for hybrid LLMs that combine full and linear attention. I studied speculative decoding and the quantization of models, <span class="term">KV caches</span>, and recurrent states.
