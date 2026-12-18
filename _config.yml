@@ -9,15 +9,16 @@ last_name: Wang
 chinese_name: 王海宇
 contact_note: # >
 #  You can even add a little note about which of these is the best way to reach you.
-description: # > # the ">" symbol means to ignore newlines until "footer_text:"
-#   A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
+description: >-
+  Haiyu Wang (王海宇) is a PhD candidate at New York University studying efficient AI inference,
+  computer architecture, and hardware–software co-design for augmented and virtual reality.
 footer_text: # >
 #  Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
 #  Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
 #  Photos from <a href="https://unsplash.com" target="_blank">Unsplash</a>.
 keywords: # jekyll, jekyll-theme, academic-website, portfolio-website # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
-icon: ✉️ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
+icon: hw.svg
 
 url: https://En-tropy.github.io # the base hostname & protocol for your site
 baseurl:
@@ -64,9 +65,9 @@ max_width: 930px
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
 # see https://schema.org/docs/faq.html for more information
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: false # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+og_image: https://en-tropy.github.io/assets/img/prof_pic.jpg
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification
@@ -122,13 +123,7 @@ disqus_shortname: al-folio # put your disqus shortname
 # External sources.
 # If you have blog posts published on medium.com or other external sources,
 # you can display them in your blog by adding a link to the RSS feed.
-external_sources:
-  - name: medium.com
-    rss_url: https://medium.com/@al-folio/feed
-  - name: Google Blog
-    posts:
-      - url: https://blog.google/technology/ai/google-gemini-update-flash-ai-assistant-io-2024/
-        published_date: 2024-05-14
+external_sources: []
 
 # -----------------------------------------------------------------------------
 # Newsletter
@@ -192,6 +187,8 @@ exclude:
   - README.md
   - readme_preview/
   - vendor
+  - _books/
+  - assets/jupyter/blog.ipynb
   - _posts/
   - _news/announcement_*.md
   - _includes/latest_posts.liquid
@@ -206,7 +203,6 @@ exclude:
   - _pages/books.md
   - _pages/cv.md
   - _pages/dropdown.md
-  - _pages/news.md
   - _pages/profiles.md
   - _pages/projects.md
   - _pages/repositories.md
@@ -251,7 +247,8 @@ sass:
 
 jekyll-minifier:
   compress_javascript: false # set to false since we are using terser as the js minifier
-  exclude: ["robots.txt", "assets/js/search/*.js"]
+  # Sass already compresses the theme, including its large icon sets.
+  exclude: ["robots.txt", "assets/js/search/*.js", "assets/css/main.css"]
 
 # -----------------------------------------------------------------------------
 # Terser
@@ -321,7 +318,9 @@ filtered_bibtex_keywords:
     abbr,
     abstract,
     additional_info,
+    alias,
     altmetric,
+    areas,
     annotation,
     arxiv,
     award,
@@ -329,6 +328,7 @@ filtered_bibtex_keywords:
     bibtex_show,
     blog,
     code,
+    equal,
     google_scholar_id,
     html,
     inspirehep_id,
@@ -337,6 +337,7 @@ filtered_bibtex_keywords:
     preview,
     selected,
     slides,
+    summary,
     supp,
     video,
     website,

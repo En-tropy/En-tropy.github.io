@@ -1,5 +1,18 @@
 # Customize
 
+## Updating Haiyu Wang’s site
+
+- Edit the bio and the number of recent announcements in [`_pages/about.md`](_pages/about.md). The contact links come from [`_data/socials.yml`](_data/socials.yml).
+- Add each work once to [`_bibliography/papers.bib`](_bibliography/papers.bib). Copy a similar entry and place it in the desired order within its year. Use `selected = {true}` for the homepage and put optional figures in `assets/img/publication_preview/`.
+- For a preprint, use `@misc`, `abbr = {arXiv}`, and `eprint`. When it is accepted, keep the same key, switch to `@inproceedings`, update the venue and year, and move the arXiv ID into `arxiv`. This preserves links from past announcements. Google Scholar is a reference for manual updates.
+- Use `equal = {1,2}` for equal contributions by the first two authors. An optional `alias` makes a project acronym or a previous title searchable.
+- Add `areas = {ai, architecture, xr}` with just the relevant topics. These match the IDs in [`_data/research.yml`](_data/research.yml) and control the homepage topic links and publication filters. A `summary` sentence appears below the authors on selected publications. Neither field is included in copied citations.
+- Copy a recent file in [`_news/`](_news/) for an announcement. Set its date, title, and paper link. For example, `[LSVD]({{ '/publications/' | relative_url }}#wang2026lsvd)` links directly to the paper.
+
+The active pages use [`academic.liquid`](_layouts/academic.liquid), [`paper.liquid`](_layouts/paper.liquid), and [`academic.css`](assets/css/academic.css). The remaining sections describe the upstream al-folio theme.
+
+## Theme reference
+
 Here we will give you some tips on how to customize the website. One important thing to note is that **ALL** the changes you make should be done on the **main** branch of your repository. The `gh-pages` branch is automatically overwritten every time you make a change to the main branch.
 
 <!--ts-->

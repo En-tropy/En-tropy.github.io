@@ -1,0 +1,122 @@
+---
+---
+{% assign kind = 'conference' %}
+{% if entry.abbr == 'arXiv' %}
+  {% assign kind = 'preprint' %}
+{% elsif entry.booktitle contains 'Workshop' %}
+  {% assign kind = 'workshop' %}
+{% endif %}
+{% assign arxiv = entry.arxiv | default: entry.eprint %}
+{% assign pdf = entry.pdf %}
+{% if pdf %}
+  {% unless pdf contains '://' %}
+    {% assign pdf = pdf | prepend: '/assets/pdf/' | relative_url %}
+  {% endunless %}
+{% elsif arxiv %}
+  {% assign pdf = arxiv | prepend: 'https://arxiv.org/pdf/' %}
+{% endif %}
+{% assign title_link = pdf | default: entry.html | default: entry.website %}
+{% assign equal = entry.equal | split: ',' %}
+{% assign current_year = site.time | date: '%Y' %}
+
+<article class="paper" id="{{ entry.key }}" data-kind="{{ kind }}" data-alias="{{ entry.alias | escape }}" data-areas="{{ entry.areas | escape }}">
+  {% if site.enable_publication_thumbnails and entry.preview %}
+    {% assign figure = entry.preview | prepend: '/assets/img/publication_preview/' | relative_url %}
+    {% if page.selected_papers %}
+      <a class="paper-preview" href="{{ figure }}" aria-label="Enlarge figure for {{ entry.title | escape }}">
+        <picture>
+          {% if site.imagemagick.enabled %}
+            {% assign source = figure | split: '.' | first %}
+            <source
+              type="image/webp"
+              srcset="{% for size in site.imagemagick.widths %}{{ source }}-{{ size }}.webp {{ size }}w{% unless forloop.last %}, {% endunless %}{% endfor %}"
+              sizes="(max-width: 740px) min(86vw, 350px), min(30vw, 320px)"
+            >
+          {% endif %}
+          <img loading="lazy" src="{{ figure }}" alt="">
+        </picture>
+        {% include icon.liquid name="expand" %}
+      </a>
+    {% endif %}
+  {% endif %}
+  <div class="paper-info">
+    <div class="venue">
+      <span title="{{ entry.booktitle | default: 'arXiv preprint' | escape }}">
+        {{- entry.abbr }}
+        {% if kind == 'preprint' %}preprint {% endif -%}
+        {{- entry.year -}}
+      </span>
+      {% if kind == 'workshop' -%}
+        <span
+          >Workshop{% if entry.booktitle contains ' at ' %} at {{ entry.booktitle | split: ' at ' | last }}{% endif -%}
+        </span>
+      {%- endif %}
+      {% if entry.year > current_year -%}
+        <span>To appear</span>
+      {%- endif %}
+      {% if entry.award -%}
+        <span class="award">{{ entry.award }}</span>
+      {%- endif %}
+    </div>
+    <h3>
+      {% if title_link %}
+        <a href="{{ title_link }}">{{ entry.title }}</a>
+      {% else %}
+        {{ entry.title }}
+      {% endif %}
+    </h3>
+    <p class="authors">
+      {%- for author in entry.author_array -%}
+        {%- capture name -%}{{ author.first }} {{ author.last }}{%- endcapture -%}
+        {%- if site.scholar.first_name contains author.first and site.scholar.last_name contains author.last -%}
+          <strong>{{ name }}</strong>
+        {%- else -%}
+          {{- name -}}
+        {%- endif -%}
+        {%- assign position = forloop.index | append: '' -%}
+        {%- if equal contains position -%}
+          <sup>*</sup>
+        {%- endif -%}
+        {%- unless forloop.last -%},{{ ' ' }}{%- endunless -%}
+      {%- endfor -%}
+      {% if entry.equal -%}
+        <span class="equal">* Equal contribution</span>
+      {%- endif %}
+    </p>
+    {% if page.selected_papers and entry.summary %}
+      <p class="paper-summary">{{ entry.summary | escape }}</p>
+    {% endif %}
+    <div class="paper-links">
+      {% if pdf -%}
+        <a href="{{ pdf }}">{% include icon.liquid name="file" %} PDF</a>
+      {%- endif %}
+      {% if arxiv -%}
+        <a href="https://arxiv.org/abs/{{ arxiv }}">arXiv</a>
+      {%- endif %}
+      {% if entry.doi -%}
+        <a href="https://doi.org/{{ entry.doi }}">DOI</a>
+      {%- endif %}
+      {% if entry.html %}
+        <a href="{{ entry.html }}">
+          {%- if entry.html contains 'openreview.net' %}OpenReview{% else %}Program{% endif -%}
+        </a>
+      {% endif %}
+      {% if entry.website -%}
+        <a href="{{ entry.website }}">Project</a>
+      {%- endif %}
+      {% if entry.code -%}
+        <a href="{{ entry.code }}">{% include icon.liquid name="code" %} Code</a>
+      {%- endif %}
+      {% if entry.preview and site.enable_publication_thumbnails and page.selected_papers != true %}
+        <a href="{{ figure }}" class="figure-link">Figure</a>
+      {% endif %}
+      <details class="citation">
+        <summary>BibTeX</summary>
+        <div>
+          <button class="copy" type="button" aria-live="polite" hidden>Copy</button>
+          <pre><code>{{ entry.bibtex | hideCustomBibtex | strip | escape }}</code></pre>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>

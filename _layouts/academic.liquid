@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="{{ site.lang }}" id="top">
+  <head>
+    {% include metadata.liquid %}
+    <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+    <link rel="icon" href="{{ site.icon | prepend: '/assets/img/' | relative_url | bust_file_cache }}">
+    <link rel="preload" href="{{ '/assets/fonts/newsreader-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ '/assets/fonts/inter-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url | bust_file_cache }}">
+    {% if site.enable_darkmode %}
+      <script>
+        const root = document.documentElement;
+        try {
+          const theme = localStorage.getItem('theme');
+          if (theme === 'dark' || theme === 'light') root.dataset.theme = theme;
+        } catch {}
+        if (!root.dataset.theme) root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      </script>
+    {% endif %}
+    <script defer src="{{ '/assets/js/academic.js' | relative_url | bust_file_cache }}"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap">
+        <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ author_name }} home">
+          <img src="{{ site.icon | prepend: '/assets/img/' | relative_url }}" width="52" height="32" alt="">
+          {% unless page.url == '/' -%}
+            <span>{{ author_name }}</span>
+          {%- endunless %}
+        </a>
+        <nav aria-label="Main">
+          <a
+            href="{{ '/' | relative_url }}"
+            {% if page.url == '/' %}
+              aria-current="page"
+            {% endif %}
+            >About</a
+          >
+          {% assign nav_pages = site.pages | where: 'nav', true | sort: 'nav_order' %}
+          {% for p in nav_pages %}
+            <a
+              href="{{ p.url | relative_url }}"
+              {% if page.url contains p.url %}
+                aria-current="page"
+              {% endif %}
+            >
+              {{- p.title -}}
+            </a>
+          {% endfor %}
+        </nav>
+        {% if site.enable_darkmode %}
+          <button type="button" class="theme-toggle" aria-label="Dark mode" hidden>
+            {% include icon.liquid name="moon" %}
+            {% include icon.liquid name="sun" %}
+          </button>
+        {% endif %}
+      </div>
+    </header>
+
+    <main class="wrap" id="main">
+      {% if page.collection == 'news' %}
+        <article class="news-item">
+          <a href="{{ '/news/' | relative_url }}">All news</a>
+          <h1>{{ page.title }}</h1>
+          <time datetime="{{ page.date | date: '%Y-%m' }}">{{ page.date | date: '%B %Y' }}</time>
+          {{ content }}
+        </article>
+      {% else %}
+        {{ content }}
+      {% endif %}
+    </main>
+
+    {% if page.selected_papers or page.permalink == '/publications/' %}
+      <dialog class="figure-viewer" aria-labelledby="figure-title">
+        <form method="dialog">
+          <h2 id="figure-title"></h2>
+          <button type="submit" aria-label="Close figure">×</button>
+        </form>
+        <img alt="Publication figure">
+      </dialog>
+    {% endif %}
+    <footer class="wrap">
+      <span
+        >© {{ site.time | date: '%Y' }}
+        {{ author_name -}}
+      </span>
+      {% if site.back_to_top %}
+        <a href="#top">Back to top {% include icon.liquid name="up" %}</a>
+      {% endif %}
+    </footer>
+  </body>
+</html>

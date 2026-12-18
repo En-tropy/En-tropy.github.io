@@ -1,0 +1,9 @@
+- id: ai
+  name: AI Systems
+  focus: Inference & compression
+- id: architecture
+  name: Computer Architecture
+  focus: Hardware–software co-design
+- id: xr
+  name: AR & VR
+  focus: Rendering & spatial audio

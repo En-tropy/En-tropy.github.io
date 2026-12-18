@@ -7,7 +7,58 @@
   booktitle = {Proceedings of the 17th ACM International Conference on Future and Sustainable Energy Systems},
   year      = {2027},
   abbr      = {eEnergy},
-  selected  = {false}
+  areas     = {ai, architecture},
+  arxiv     = {2609.24639}
+}
+
+@inproceedings{wang2027fosam,
+  title     = {Foveated Segment Anything},
+  author    = {Wang, Ziqi and Xia, Tianhua and Wang, Haiyu and Dong, Zhenyuan and Tang, Qiance and Lin, Jieyu and Li, Ziyun and De Salvo, Barbara and Zhang, Sai Qian},
+  booktitle = {IEEE/CVF Winter Conference on Applications of Computer Vision},
+  year      = {2027},
+  abbr      = {WACV},
+  areas     = {ai, xr},
+  alias     = {FoSAM: Focus-Oriented Adaptive Token Sampling for Efficient Segment Anything in Augmented Reality},
+  equal     = {1,2},
+  pdf       = {https://www.saiqianzhang.com/gallery/FoSAM_WACV.pdf},
+  code      = {https://github.com/SAI-Lab-NYU/FoSAM}
+}
+
+@inproceedings{xia2027ediva,
+  title     = {EDIVA: Exploiting Human Behavioral Patterns for Differential Egocentric Video Processing in AR},
+  author    = {Xia, Tianhua and Wang, Haiyu and Yu, Fengze and Lin, Jieyu and Li, Ziyun and De Salvo, Barbara and Zhang, Sai Qian},
+  booktitle = {Proceedings of the 32nd ACM International Conference on Architectural Support for Programming Languages and Operating Systems},
+  year      = {2027},
+  pages     = {298--316},
+  abbr      = {ASPLOS},
+  areas     = {architecture, xr},
+  doi       = {10.1145/3845814.3850080},
+  pdf       = {https://www.saiqianzhang.com/gallery/EDIVA_ASPLOS_Camera_Ready.pdf}
+}
+
+@misc{wang2026linearspec,
+  title         = {LinearSpec: Drafting from the Target's Memory for Long-Context Speculative Decoding in Hybrid Vision-Language Models},
+  author        = {Wang, Haiyu and Zhang, Sai Qian and Li, Steven},
+  year          = {2026},
+  abbr          = {arXiv},
+  eprint        = {2612.02985},
+  areas         = {ai},
+  summary       = {Reusing the target model's memory lets the drafter skip prefill and avoid a second KV cache.},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  preview       = {linearspec.png},
+  selected      = {true}
+}
+
+@misc{wang2026hybridspec,
+  title         = {HybridSpec: Throughput-Aware Speculative Decoding for Hybrid GDN-MoE Models},
+  author        = {Wang, Haiyu and Zhang, Sai Qian and Liu, Zechun and Li, Steven},
+  year          = {2026},
+  abbr          = {arXiv},
+  eprint        = {2611.04055},
+  areas         = {ai},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI}
 }
 
 @inproceedings{wang2026lsvd,
@@ -16,6 +67,12 @@
   booktitle = {Advances in Neural Information Processing Systems},
   year      = {2026},
   abbr      = {NeurIPS},
+  areas     = {ai},
+  summary   = {We assign each layer a rank based on how compression affects the model's loss.},
+  equal     = {2,3},
+  arxiv     = {2606.00573},
+  code      = {https://github.com/SAI-Lab-NYU/LSVD},
+  preview   = {lsvd.png},
   selected  = {true}
 }
 
@@ -25,17 +82,72 @@
   booktitle = {Advances in Neural Information Processing Systems},
   year      = {2026},
   abbr      = {NeurIPS},
-  selected  = {true}
+  areas     = {ai},
+  alias     = {ClusQuant},
+  equal     = {1,2},
+  arxiv     = {2611.09868},
+  code      = {https://github.com/SAI-Lab-NYU/CodeQuant2}
+}
+
+@inproceedings{tang2026raichu,
+  title     = {RAICHU: Rendering Acceleration Integrating CGRA arcHitecture for Unified VR Pipelines},
+  author    = {Tang, Yanzhou and Wang, Haiyu and Tan, Cheng and Zhang, Sai Qian},
+  booktitle = {Proceedings of the 59th IEEE/ACM International Symposium on Microarchitecture},
+  year      = {2026},
+  abbr      = {MICRO},
+  areas     = {architecture, xr},
+  pdf       = {https://www.saiqianzhang.com/gallery/RAICHU_MICRO.pdf}
+}
+
+@misc{xia2026acceptance,
+  title         = {Acceptance-Aware Draft Model Training for Speculative Decoding},
+  author        = {Xia, Tianhua and Ganesan, Mugilan and Feng, Yifei and Wang, Haiyu and Egger, Maximilian and Zhang, Sai Qian},
+  year          = {2026},
+  abbr          = {arXiv},
+  eprint        = {2609.24150},
+  areas         = {ai},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG}
+}
+
+@inproceedings{li2026lipoagent,
+  title     = {LipoAgent: Coordinating Fine-Tuned LLM Agents for Safer Lipid Design},
+  author    = {Li, Leshu and Lu, An and Wang, Haiyu and Feng, Zhibin and Duan, Conghui and Bao, Qing and Zhao, Zongmin and Zhang, Sai Qian},
+  booktitle = {Findings of the Association for Computational Linguistics: ACL 2026},
+  year      = {2026},
+  abbr      = {ACL Findings},
+  areas     = {ai},
+  pages     = {40070--40081},
+  doi       = {10.18653/v1/2026.findings-acl.1992},
+  pdf       = {https://aclanthology.org/2026.findings-acl.1992.pdf},
+  arxiv     = {2605.25250},
+  code      = {https://github.com/SAI-Lab-NYU/LipoAgent}
 }
 
 @inproceedings{wang2026echo,
   title     = {ECHO: Efficient Head-Orientation-Guided Real-Time Sound Spatialization for Virtual Reality},
   author    = {Wang, Haiyu and Xia, Tianhua and Zhang, Sai Qian},
-  booktitle = {Proceedings of the 53rd Annual International Symposium on Computer Architecture},
+  booktitle = {2026 ACM/IEEE 53rd Annual International Symposium on Computer Architecture},
   year      = {2026},
+  pages     = {1829--1844},
   abbr      = {ISCA},
+  areas     = {architecture, xr},
+  summary   = {As you turn your head, ECHO regroups sound sources to render spatial audio with less computation.},
+  doi       = {10.1109/ISCA66397.2026.00132},
+  pdf       = {https://www.saiqianzhang.com/gallery/ECHO_ISCA.pdf},
   preview   = {echo.png},
   selected  = {true}
+}
+
+@misc{xia2026epic,
+  title         = {EPIC: A System Framework for Efficient Egocentric Perception on Embodied AR Glasses},
+  author        = {Xia, Tianhua and Wang, Haiyu and Zheng, Jiajing and Chen, Su and Zhang, Sai Qian},
+  year          = {2026},
+  abbr          = {arXiv},
+  eprint        = {2606.15859},
+  areas         = {ai, architecture, xr},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AR}
 }
 
 @inproceedings{wang2026wsvd,
@@ -44,8 +156,11 @@
   booktitle = {The Fourteenth International Conference on Learning Representations},
   year      = {2026},
   abbr      = {ICLR},
-  website   = {https://github.com/SAI-Lab-NYU/WSVD},
+  areas     = {ai},
+  summary   = {WSVD combines fine-grained, importance-weighted SVD with quantization to speed up decoding.},
+  code      = {https://github.com/SAI-Lab-NYU/WSVD},
   arxiv     = {2604.02570},
+  html      = {https://openreview.net/forum?id=zrmQ4koOw9},
   preview   = {wsvd.png},
   selected  = {true}
 }
@@ -55,20 +170,40 @@
   author    = {Xia, Tianhua and Wang, Haiyu and Zhang, Sai Qian},
   booktitle = {Proceedings of the 31st ACM International Conference on Architectural Support for Programming Languages and Operating Systems},
   year      = {2026},
+  pages     = {1693--1710},
   abbr      = {ASPLOS},
-  html      = {https://dl.acm.org/doi/10.1145/3779212.3790216},
-  preview   = {solo.png},
-  selected  = {true}
+  areas     = {ai, architecture, xr},
+  alias     = {SOLO},
+  doi       = {10.1145/3779212.3790216},
+  pdf       = {https://www.saiqianzhang.com/gallery/ASPLOS26_SOLO_1.pdf},
+  preview   = {solo.png}
+}
+
+@inproceedings{ji2026color,
+  title     = {Color-Aware Early Termination for Efficient 3D Gaussian Splatting in Real-Time AR/VR Execution},
+  author    = {Ji, Handong and Wang, Haiyu and Zhang, Sai Qian},
+  booktitle = {Workshop on Systems and Architectures for Neural Rendering, AR/VR, and Visual Computing at ASPLOS},
+  year      = {2026},
+  abbr      = {VisArch},
+  areas     = {xr},
+  html      = {https://sai-lab-nyu.github.io/VisArch/},
+  pdf       = {https://www.saiqianzhang.com/gallery/VisArch26_asplos.pdf}
 }
 
 @inproceedings{wang2025qsvd,
   title     = {QSVD: Efficient Low-rank Approximation for Unified Query-Key-Value Weight Compression in Low-Precision Vision-Language Models},
-  author    = {Wang*, Yutong and Wang*, Haiyu and Zhang, Sai Qian},
-  booktitle = {The Thirty-ninth Annual Conference on Neural Information Processing Systems},
+  author    = {Wang, Yutong and Wang, Haiyu and Zhang, Sai Qian},
+  booktitle = {Advances in Neural Information Processing Systems},
   year      = {2025},
+  volume    = {38},
+  pages     = {1789--1820},
+  doi       = {10.52202/085713-0067},
   abbr      = {NeurIPS},
-  note      = {**Spotlight**. * indicates equal contribution},
-  website   = {https://github.com/SAI-Lab-NYU/QSVD},
+  areas     = {ai},
+  summary   = {Jointly compressing query, key, and value projections reduces computation and KV cache size.},
+  equal     = {1,2},
+  award     = {Spotlight},
+  code      = {https://github.com/SAI-Lab-NYU/QSVD},
   arxiv     = {2510.16292},
   pdf       = {17922_QSVD_Efficient_Low_rank_.pdf},
   preview   = {qsvd.png},
@@ -82,7 +217,11 @@
   pages     = {344--358},
   year      = {2025},
   abbr      = {ISCA},
-  html      = {https://dl.acm.org/doi/10.1145/3695053.3731110},
+  areas     = {architecture, xr},
+  summary   = {A gaze-tracking accelerator helps VR headsets render the sharpest detail where you look.},
+  alias     = {POLO},
+  doi       = {10.1145/3695053.3731110},
+  pdf       = {https://www.saiqianzhang.com/gallery/ISCA_2025_POLO_final.pdf},
   preview   = {polo.png},
   selected  = {true}
 }
@@ -94,9 +233,10 @@
   pages     = {279--292},
   year      = {2025},
   abbr      = {ICS},
-  html      = {https://dl.acm.org/doi/10.1145/3721145.3735112},
-  preview   = {a3fr.png},
-  selected  = {true}
+  areas     = {architecture, xr},
+  doi       = {10.1145/3721145.3735112},
+  pdf       = {https://www.saiqianzhang.com/gallery/ICS2025_3DGS_final.pdf},
+  preview   = {a3fr.png}
 }
 
 @inproceedings{wang2025hardware,
@@ -106,6 +246,8 @@
   pages     = {1--1},
   year      = {2025},
   abbr      = {ISQED},
+  areas     = {architecture, xr},
   organization = {IEEE},
-  selected  = {false}
+  doi       = {10.1109/ISQED65160.2025.11014390},
+  pdf       = {https://www.saiqianzhang.com/gallery/ISQED_2025.pdf}
 }

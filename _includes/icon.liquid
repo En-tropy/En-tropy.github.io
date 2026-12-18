@@ -1,0 +1,45 @@
+<svg
+  class="icon icon-{{ include.name }}"
+  viewBox="0 0 24 24"
+  aria-hidden="true"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  {% case include.name %}
+    {% when 'moon' %}
+      <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+    {% when 'sun' %}
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+    {% when 'mail' %}
+      <rect x="2" y="4.5" width="20" height="15" rx="2"/>
+      <path d="m3 6 9 7 9-7"/>
+    {% when 'scholar' %}
+      <path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6M22 10v6"/>
+    {% when 'pin' %}
+      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+      <circle cx="12" cy="10" r="2.5"/>
+    {% when 'right' %}
+      <path d="M3 12h17m-6-6 6 6-6 6"/>
+    {% when 'up' %}
+      <path d="M12 21V4m-6 6 6-6 6 6"/>
+    {% when 'external' %}
+      <path d="M5 19 19 5M6 5h13v13"/>
+    {% when 'search' %}
+      <circle cx="10.5" cy="10.5" r="7.25"/>
+      <path d="m16 16 5 5"/>
+    {% when 'expand' %}
+      <path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/>
+    {% when 'file' %}
+      <path d="M13 2H5v20h14V8zM13 2v6h6M9 12h6m-6 4h4"/>
+    {% when 'code' %}
+      <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>
+    {% when 'pause' %}
+      <path d="M8 5v14m8-14v14" stroke-width="3.2"/>
+    {% when 'play' %}
+      <path d="M7 4v16l12-8z" fill="currentColor"/>
+  {% endcase %}
+</svg>
