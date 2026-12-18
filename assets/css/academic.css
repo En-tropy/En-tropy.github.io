@@ -621,15 +621,22 @@ ol.bibliography {
   margin: 0;
 }
 
+.updates p,
+.news-item p,
+.search-status {
+  text-wrap: pretty;
+}
+
+.news-item h1 {
+  margin: 1.6rem 0 0.5rem;
+  text-wrap: balance;
+}
+
 footer {
   padding-block: 1.4rem 2rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.875rem;
-}
-
-.news-item h1 {
-  margin: 1.6rem 0 0.5rem;
 }
 
 /* Publication list */
@@ -1334,6 +1341,14 @@ h2.bibliography {
   .equal {
     display: block;
     margin-left: 0;
+  }
+
+  .copy {
+    margin-bottom: 0.5rem;
+  }
+
+  .citation pre {
+    clear: right;
   }
 }
 

@@ -4,6 +4,7 @@ if (themeButton) {
   const useTheme = (theme) => {
     document.documentElement.dataset.theme = theme;
     themeButton.setAttribute("aria-pressed", theme === "dark");
+    themeButton.title = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
   };
   const systemTheme = () => (preference.matches ? "dark" : "light");
   let followSystem = document.documentElement.dataset.theme === systemTheme();
@@ -30,7 +31,7 @@ if (motionButton && "IntersectionObserver" in window) {
   const portrait = motionButton.closest(".portrait");
   const setPaused = (paused) => {
     portrait.classList.toggle("paused", paused);
-    motionButton.title = (paused ? "Play" : "Pause") + " background animation";
+    motionButton.title = (paused ? "Resume" : "Pause") + " background animation";
     motionButton.setAttribute("aria-label", motionButton.title);
   };
   let paused = false;
@@ -59,6 +60,7 @@ document.querySelectorAll("picture img").forEach((image) => {
 
 document.querySelectorAll(".citation .copy").forEach((button) => {
   if (!navigator.clipboard) return;
+  const label = button.textContent;
   button.hidden = false;
   button.addEventListener("click", async () => {
     const code = button.parentElement.querySelector("code");
@@ -67,9 +69,9 @@ document.querySelectorAll(".citation .copy").forEach((button) => {
       button.textContent = "Copied";
     } catch {
       window.getSelection().selectAllChildren(code);
-      button.textContent = "Text selected";
+      button.textContent = "Copy the selected text manually.";
     }
-    setTimeout(() => (button.textContent = "Copy"), 2000);
+    setTimeout(() => (button.textContent = label), 2000);
   });
 });
 
@@ -82,6 +84,7 @@ if (viewer?.showModal) {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       title.textContent = link.closest(".paper").querySelector("h3").textContent.trim();
+      image.alt = link.querySelector("img")?.alt || link.dataset.figureAlt || "Figure from " + title.textContent;
       image.src = link.href;
       viewer.showModal();
     });

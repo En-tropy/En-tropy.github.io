@@ -33,7 +33,7 @@
               sizes="(max-width: 740px) min(86vw, 350px), min(30vw, 320px)"
             >
           {% endif %}
-          <img loading="lazy" src="{{ figure }}" alt="">
+          <img loading="lazy" src="{{ figure }}" alt="{{ entry.figure_alt | escape }}">
         </picture>
         {% include icon.liquid name="expand" %}
       </a>
@@ -80,7 +80,8 @@
         {%- unless forloop.last -%},{{ ' ' }}{%- endunless -%}
       {%- endfor -%}
       {% if entry.equal -%}
-        <span class="equal">* Equal contribution</span>
+        {{- ' ' -}}
+        <span class="equal">(* indicates equal contribution)</span>
       {%- endif %}
     </p>
     {% if page.selected_papers and entry.summary %}
@@ -108,12 +109,18 @@
         <a href="{{ entry.code }}">{% include icon.liquid name="code" %} Code</a>
       {%- endif %}
       {% if entry.preview and site.enable_publication_thumbnails and page.selected_papers != true %}
-        <a href="{{ figure }}" class="figure-link">Figure</a>
+        <a
+          href="{{ figure }}"
+          class="figure-link"
+          data-figure-alt="{{ entry.figure_alt | escape }}"
+          aria-label="View figure for {{ entry.title | escape }}"
+          >View figure</a
+        >
       {% endif %}
       <details class="citation">
         <summary>BibTeX</summary>
         <div>
-          <button class="copy" type="button" aria-live="polite" hidden>Copy</button>
+          <button class="copy" type="button" aria-live="polite" hidden>Copy BibTeX</button>
           <pre><code>{{ entry.bibtex | hideCustomBibtex | strip | escape }}</code></pre>
         </div>
       </details>

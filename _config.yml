@@ -2,7 +2,8 @@
 # Site settings
 # -----------------------------------------------------------------------------
 
-title: blank # the website title (if blank, full name will be used instead)
+title: Haiyu Wang
+author: Haiyu Wang
 first_name: Haiyu
 middle_name:
 last_name: Wang
@@ -188,7 +189,13 @@ exclude:
   - readme_preview/
   - vendor
   - _books/
+  - assets/bibliography/2018-12-22-distill.bib
+  - assets/html/relativity.html
+  - assets/json/resume.json
+  - assets/json/table_data.json
   - assets/jupyter/blog.ipynb
+  - assets/pdf/example_pdf.pdf
+  - assets/plotly/demo.html
   - _posts/
   - _news/announcement_*.md
   - _includes/latest_posts.liquid
@@ -329,6 +336,7 @@ filtered_bibtex_keywords:
     blog,
     code,
     equal,
+    figure_alt,
     google_scholar_id,
     html,
     inspirehep_id,

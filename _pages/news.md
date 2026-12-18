@@ -4,7 +4,7 @@ title: News
 permalink: /news/
 nav: true
 nav_order: 2
-description: Research updates, paper acceptances, and news from Haiyu Wang.
+description: Research news from Haiyu Wang, including publications, awards, and internships.
 ---
 
 # News

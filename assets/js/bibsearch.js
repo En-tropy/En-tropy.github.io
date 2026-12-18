@@ -29,7 +29,7 @@ function filterPapers() {
   }
   status.textContent = "";
   clear.hidden = !search && !area.value && !type.value;
-  if (!matches) status.textContent = "No matching publications.";
+  if (!matches) status.textContent = "No matching publications. Try a different keyword or filter.";
   else if (!clear.hidden) status.textContent = matches === 1 ? "1 publication" : matches + " publications";
   highlightSearchTerm({ search, selector: ".archive .venue, .archive h3, .archive .authors" });
 }
