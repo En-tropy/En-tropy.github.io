@@ -436,8 +436,10 @@ footer a {
   text-wrap: pretty;
 }
 
-.bio a {
+.bio a,
+.bio .term {
   display: inline-block;
+  max-width: 100%;
 }
 
 .contacts {
