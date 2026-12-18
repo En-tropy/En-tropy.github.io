@@ -5,4 +5,4 @@ date: 2026-11-01
 inline: true
 ---
 
-Our [work on power-aware AI inference]({{ '/publications/' | relative_url }}#yan2027analytical) was accepted to **ACM eEnergy 2027**.
+Our paper on [planning AI inference capacity under a power budget]({{ '/publications/' | relative_url }}#yan2027analytical) was accepted to **ACM eEnergy 2027**.

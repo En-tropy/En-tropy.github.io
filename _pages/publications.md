@@ -2,7 +2,7 @@
 layout: academic
 permalink: /publications/
 title: Publications
-description: Papers and preprints by Haiyu Wang on efficient AI, computer architecture, and AR/VR.
+description: Papers and preprints by Haiyu Wang on machine learning, computer systems, and computer architecture, with a focus on efficient AI and immersive computing.
 nav: true
 nav_order: 1
 ---
